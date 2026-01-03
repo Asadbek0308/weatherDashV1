@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="w-[1300px] h-fit mx-auto p-3 flex items-center justify-between">
+        <div class="w-[70%] flex items-center justify-between">
+            <div class="flex justify-center gap-2">
+                <ion-icon class="box-content p-2 bg- border rounded-full" name="grid-outline"></ion-icon>
+                <ion-icon class="box-content p-2 bg- border rounded-full" name="notifications-outline"></ion-icon>
+                <span class="flex justify-center items-center">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <p><span id="city">Tashkent</span>, <span id="country">Uzbekistan</span></p>
+                </span>
+            </div>
+            <form id="form" class="flex items-center justify-center gap-1">
+                <label class="floating-label">
+                    <span><ion-icon name="search-outline"></ion-icon></span>
+                    <input autocomplete="off" id="input" type="text" placeholder="Search City" class="input input-md w-[490px] h-[45px]" />
+                </label>
+                <button type="submit" class="w-[45px] h-[45px] btn rounded-full">
+                    <ion-icon class="text-2xl" name="search-outline"></ion-icon>
+                </button>
+            </form>
+        </div>
+        <div class="w-[25%] flex justify-end items-center gap-2">
+            <!-- From Uiverse.io by JustCode14 --> 
+            <label class="switch">
+                <input checked="true" id="checkbox" type="checkbox" />
+                <span class="slider themeSwitcher">
+                    <div class="star star_1"></div>
+                    <div class="star star_2"></div>
+                    <div class="star star_3"></div>
+                    <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                    <path
+                        transform="matrix(.77976 0 0 .78395-299.99-418.63)"
+                        fill="#fff"
+                        d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"
+                    ></path>
+                    </svg>
+                </span>
+            </label>
+            <div class="avatar">
+                <div class="w-[50px] rounded-full">
+                    <img src="https://img.daisyui.com/images/profile/demo/yellingcat@192.webp" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar end-->
+
+    <!-- Main-1 -->
+     <div class="w-[1300px] h-fit mx-auto p-3 flex items-center justify-between">
+        <div class="w-[70%] h-[300px] flex flex-col gap-3">
+            <div class="w-[100%] flex justify-between items-center">
+                <div class="flex justify-center gap-4">
+                    <span class="opacity-45 hover:opacity-100 hover:cursor-pointer">Today</span>
+                    <span class="opacity-45 hover:opacity-100 hover:cursor-pointer">Tomorrow</span>
+                    <span class="hover:cursor-pointer">Next 3 days</span>
+                </div>
+                <div class="badge badge-soft badge-info">Forecast</div>
+            </div>
+            <div class="w-[100%] h-[230px] flex justify-between forecastCards items-start">
+
+            </div>
+        </div>
+        <div class="w-[25%] h-[300px] flex flex-col items-start gap-3">
+            <span>Chance of rain</span>
+            <div class="my-auto">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+     </div>
+    <!-- Main-1 end-->
+
+    <!-- Main-2 -->
+     <div class="w-[1300px] h-fit mx-auto p-3 flex items-start justify-between">
+        <div class="w-[70%] flex flex-col gap-3">
+            <span>Today's overview</span>
+            <div class="w-[100%] grid grid-cols-2 grid-rows-2 gap-3">
+                <div class="h-[100px] p-5 w-[350px] flex flex-col justify-between items-start border rounded">
+                    <span>Wind status</span>
+                    <div class="w-[100%] flex justify-between items-center">
+                        <span id="wind"></span>
+                        <span class="opacity-55 timeCurrent"></span>
+                    </div>
+                </div>
+                <div class="h-[100px] p-5 w-[350px] flex flex-col justify-between items-start border rounded">
+                    <span>UV index</span>
+                    <div class="w-[100%] flex justify-between items-center">
+                        <span id="uv"></span>
+                    </div>
+                </div>
+                <div class="h-[100px] p-5 w-[350px] flex flex-col justify-between items-start border rounded">
+                    <span>Humidity</span>
+                    <div class="w-[100%] flex justify-between items-center">
+                        <span id="humidity"></span>
+                        <span class="text-xs opacity-55">The dew point is <span id="dew"></span>° right now</span>
+                    </div>
+                </div>
+                <div class="h-[100px] p-5 w-[350px] flex flex-col justify-between items-start border rounded">
+                    <span>Visibility</span>
+                    <div class="w-[100%] flex justify-between items-center">
+                        <span id="visibility"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-[25%] flex flex-col gap-3">
+            <span>Other cities</span>
+            <div class="flex flex-col gap-3 otherCityList">
+                <div class="">
+                    
+                </div>
+                <div class="w-[100%] flex items-center justify-between p-3 bg-grey-500 border hover:scale-110 transition rounded-[10px] otherCity">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs opacity-45">US</span>
+                        <h3 class="">California</h3>
+                    </div>
+                    <ion-icon name="play-outline"></ion-icon>
+                </div>
+                <div class="w-[100%] flex items-center justify-between p-3 bg-grey-500 border hover:scale-110 transition rounded-[10px] otherCity">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs opacity-45">Dubai</span>
+                        <h3 class="">Arab Emirates</h3>
+                    </div>
+                    <ion-icon name="play-outline"></ion-icon>
+                </div>
+                <div class="w-[100%] flex items-center justify-between p-3 bg-grey-500 border hover:scale-110 transition rounded-[10px] otherCity">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs opacity-45">Canada</span>
+                        <h3 class="">Charlottetown</h3>
+                    </div>
+                    <ion-icon name="play-outline"></ion-icon>
+                </div>
+            </div>
+        </div>
+     </div>
+    <!-- Main-2 end-->
+
+
+    
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
